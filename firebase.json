@@ -1,0 +1,63 @@
+{
+  "functions": [
+    { "source": "uscis-functions", "codebase": "uscis-functions", "runtime": "nodejs20" },
+    { "source": "uscis-cron", "codebase": "uscis-cron", "runtime": "nodejs20" }
+  ],
+  "firestore": { "indexes": "firestore.indexes.json" },
+  "hosting": [
+    {
+      "target": "main",
+      "public": "public",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "headers": [
+        {
+          "source": "**/*.css",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+        }
+      ],
+      "redirects": [
+        {
+          "source": "/app",
+          "destination": "https://apps.apple.com/app/id6749789017",
+          "type": 301
+        }
+      ]
+    },
+    {
+      "target": "admin",
+      "public": "admin",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "cleanUrls": true,
+      "trailingSlash": true,
+      "headers": [
+        {
+          "source": "**",
+          "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+        }
+      ],
+      "rewrites": [
+        { "source": "/adminpanel/**", "destination": "/adminpanel/index.html" },
+        { "source": "**", "destination": "/index.html" }
+      ]
+    },
+    {
+      "target": "api",
+      "public": "api_public",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "source": "**",
+          "function": "api",
+          "region": "us-central1",
+          "codebase": "uscis-cron"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!-- uscis-cron/admin/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Status Tracker – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="container">
+    <section class="card">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <div class="title">
+          <h1>Status Tracker</h1>
+          <p class="subtitle">Admin Console</p>
+        </div>
+      </div>
+
+      <!-- ✨ صار submit طبيعي (Enter يشتغل) -->
+      <form id="loginForm" class="form" autocomplete="on" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@company.com"
+               autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required />
+
+        <label for="pass">Password</label>
+        <input id="pass" name="password" type="password" placeholder="••••••••"
+               autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
+
+        <!-- ✅ زر submit -->
+        <button id="login" class="btn primary" type="submit">
+          <span id="loginText">Login</span>
+          <span id="spinner" class="spinner" aria-hidden="true"></span>
+        </button>
+
+        <p id="authMsg" class="msg" role="alert" aria-live="polite"></p>
+      </form>
+
+      <footer class="footer">
+        <small>© <span id="year"></span> Status Tracker</small>
+      </footer>
+    </section>
+  </main>
+
+<link rel="stylesheet" href="styles.css?v=5" />
+<script type="module" src="admin.js?v=5"></script>
+
+
+</body>
+</html>

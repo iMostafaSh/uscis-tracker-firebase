@@ -1,0 +1,21 @@
+{
+  "name": "uscis-cron",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('no build')\"",
+    "lint": "node -e \"console.log('skip lint')\"",
+    "check": "node -e \"import('./index.js').then(()=>console.log('OK')).catch(e=>{console.error(e);process.exit(1)})\""
+  },
+  "dependencies": {
+    "@google-cloud/tasks": "^6.2.0",
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1",
+    "node-fetch": "^3.3.2",
+    "openai": "^5.23.0"
+  }
+}

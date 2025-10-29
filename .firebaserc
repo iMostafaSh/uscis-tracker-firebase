@@ -1,0 +1,22 @@
+{
+  "projects": {
+    "default": "case-tracker-e0caa",
+    "staging": "case-tracker-e0caa"
+  },
+  "targets": {
+    "case-tracker-e0caa": {
+      "hosting": {
+        "main": [
+          "case-tracker-e0caa"
+        ],
+        "admin": [
+          "status-tracker-admin"
+        ],
+        "api": [
+          "statustracker-api"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

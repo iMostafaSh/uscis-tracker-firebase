@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel • Status Tracker</title>
+  <link rel="stylesheet" href="/adminpanel/panel.css?v=14" />
+<script type="module" src="/adminpanel/panel.js?v=14"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="s-brand">
+        <div class="s-logo">ST</div>
+        <div class="s-title">Admin</div>
+      </div>
+
+      <nav class="nav" role="tablist" aria-label="Admin sections">
+        <button type="button" class="nav-item active" data-view="dashboard" aria-selected="true">Dashboard</button>
+        <button type="button" class="nav-item" data-view="cases">Cases</button>
+        <button type="button" class="nav-item" data-view="notifications">Notifications</button>
+        <button type="button" class="nav-item" data-view="appconfig">App Config</button>
+        <button type="button" class="nav-item" data-view="users">Users</button>
+      </nav>
+
+      <button id="logout" class="btn ghost" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="viewTitle">Dashboard</h1>
+        <div class="user-badge"><span id="userEmail">—</span></div>
+      </header>
+
+ <!-- Dashboard -->
+<section id="view-dashboard" class="view active" role="tabpanel">
+  <div class="grid">
+    <div class="card stat">
+      <h3>Total Users</h3>
+      <p class="big" id="statUsers">—</p>
+      <div class="hint">All registered users</div>
+    </div>
+    <div class="card stat">
+      <h3>Total Cases</h3>
+      <p class="big" id="statCases">—</p>
+      <div class="hint">All cases across users</div>
+    </div>
+    <div class="card stat">
+      <h3>Active Cases</h3>
+      <p class="big" id="statActiveCases">—</p>
+      <div class="hint">archived = false</div>
+    </div>
+    <div class="card stat">
+      <h3>Updates (7d)</h3>
+      <p class="big" id="statUpdates7d">—</p>
+      <div class="hint">lastActiveAt ≥ 7 days ago</div>
+    </div>
+  </div>
+</section>
+
+<!-- Cases -->
+<section id="view-cases" class="view" role="tabpanel" hidden>
+  <div class="card">
+    <h3>Cases</h3>
+
+    <!-- Filters -->
+    <div class="form2" style="grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto auto;">
+      <input id="caseSearch" placeholder="Search receipt/name/type/status…" />
+      <select id="caseSort">
+        <option value="lastActive_desc">Last Active ↓</option>
+        <option value="lastActive_asc">Last Active ↑</option>
+        <option value="date_desc">Date ↓ (newest)</option>
+        <option value="date_asc">Date ↑ (oldest)</option>
+      </select>
+      <select id="caseArchived">
+        <option value="any">Archived = any</option>
+        <option value="false">Archived = false</option>
+        <option value="true">Archived = true</option>
+      </select>
+      <select id="casePinned">
+        <option value="any">Pinned = any</option>
+        <option value="true">Pinned = true</option>
+        <option value="false">Pinned = false</option>
+      </select>
+      <select id="caseUpdated">
+        <option value="any">Updated = any</option>
+        <option value="yes">Has modifiedDate</option>
+        <option value="no">No modifiedDate</option>
+      </select>
+      <button id="caseApply" class="btn" type="button">Apply</button>
+      <button id="caseReset" class="btn ghost" type="button">Reset</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap" style="margin-top:10px;">
+      <table class="table" id="casesTable" aria-label="Cases">
+        <thead>
+          <tr>
+            <th>Receipt</th><th>Name</th><th>Type</th><th>Status</th>
+            <th>User</th><th>Date</th><th>Last Active</th>
+            <th>Modified</th><th>Notified</th><th>Pinned</th><th>Arch.</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Pager -->
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">
+      <button id="btnCasesPrev" class="btn" disabled>Prev</button>
+      <button id="btnCasesNext" class="btn" disabled>Next</button>
+      <span id="casesCount" style="color:#93a4b8;font-size:13px;"></span>
+    </div>
+  </div>            <!-- ✅ close .card -->
+</section>          <!-- ✅ close section -->
+
+<!-- Notifications -->
+<section id="view-notifications" class="view" role="tabpanel" hidden>
+  <div class="card">
+    <h3>Notifications</h3>
+
+    <!-- Audience selector -->
+    <div class="block">
+      <div class="row-head"><h4>Audience</h4></div>
+      <div class="form2" style="grid-template-columns:auto auto auto 1fr;">
+        <label><input type="radio" name="ntf_mode" value="all" checked> All users</label>
+        <label><input type="radio" name="ntf_mode" value="topic"> Topic</label>
+        <label><input type="radio" name="ntf_mode" value="users"> Selected users</label>
+        <span></span>
+      </div>
+
+      <!-- Topic controls -->
+      <div id="ntfTopicWrap" class="mt16 hide">
+        <div class="form2" style="grid-template-columns: 1fr auto auto;">
+          <input id="ntfTopicCustom" placeholder="Topic key e.g. all, pro, nonpro" />
+          <select id="ntfTopicPreset">
+            <option value="">— presets —</option>
+            <option value="all">all</option>
+            <option value="pro">pro</option>
+            <option value="nonpro">nonpro</option>
+          </select>
+          <button id="ntfTopicUse" class="btn" type="button">Use preset</button>
+        </div>
+      </div>
+
+      <!-- Users picker -->
+      <div id="ntfUsersWrap" class="mt16 hide">
+        <div class="row-head">
+          <h4>Select users</h4>
+          <div style="display:flex; gap:8px;">
+            <input id="pickSearch" placeholder="Search (name/email/phone)" />
+            <button id="pickReload" class="btn" type="button">Reload</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="table" aria-label="User picker">
+            <thead>
+              <tr><th></th><th>Name</th><th>Email</th><th>Phone</th></tr>
+            </thead>
+            <tbody id="pickTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:8px; align-items:center;">
+          <button id="pickPrev" class="btn" type="button" disabled>Prev</button>
+          <button id="pickNext" class="btn" type="button" disabled>Next</button>
+          <span id="pickInfo" style="color:#93a4b8;font-size:13px;"></span>
+          <span style="flex:1"></span>
+          <button id="pickClear" class="btn ghost" type="button">Clear</button>
+        </div>
+
+        <div class="block mt16">
+          <h4>Chosen</h4>
+          <ul id="pickChosen" style="display:grid;gap:6px; list-style:none; padding:0; margin:8px 0 0;"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message composer -->
+    <div class="block mt16">
+      <div class="row-head"><h4>Message</h4></div>
+      <div class="form2" style="grid-template-columns:1fr 2fr auto;">
+        <input id="ntfTitle" placeholder="Title" />
+        <input id="ntfBody"  placeholder="Body" />
+        <button id="ntfSend" class="btn primary" type="button">Send</button>
+        <div id="ntfMsg" class="msg2" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- App Config (Form UI) -->
+<section id="view-appconfig" class="view" role="tabpanel" hidden>
+  <div class="card">
+    <h3>iOS Production • App Config</h3>
+
+    <!-- النسخة الدنيا + رابط المتجر -->
+    <div class="form2" style="grid-template-columns: 1fr 1fr;">
+      <div class="field">
+        <label class="lbl" for="cfgMinVersion">Min Supported Version</label>
+        <input id="cfgMinVersion" placeholder="e.g. 1.0.0" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="cfgStoreUrl">Store URL</label>
+        <input id="cfgStoreUrl" placeholder="https://apps.apple.com/app/..." />
+      </div>
+    </div>
+
+    <!-- الإصدارات المحجوبة -->
+    <div class="block mt16">
+      <div class="row-head">
+        <h4>Blocked Versions</h4>
+        <button id="btnAddBlocked" class="btn">+ Add</button>
+      </div>
+      <div id="blockedList" class="list-rows"></div>
+    </div>
+
+    <!-- عناوين التحديث القسري بكل لغة -->
+    <div class="grid2 mt16">
+      <div class="block">
+        <h4>Force Update • Title</h4>
+        <div class="langs">
+          <div class="lang-field">
+            <label class="lbl" for="title_en">en</label>
+            <input id="title_en" placeholder='Update Required' />
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="title_ar">ar</label>
+            <input id="title_ar" placeholder='مطلوب تحديث' />
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="title_es419">es-419</label>
+            <input id="title_es419" placeholder='Actualización requerida' />
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="title_fr">fr</label>
+            <input id="title_fr" placeholder='Mise à jour requise' />
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="title_it">it</label>
+            <input id="title_it" placeholder='Aggiornamento richiesto' />
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Force Update • Message</h4>
+        <div class="langs">
+          <div class="lang-field">
+            <label class="lbl" for="msg_en">en</label>
+            <textarea id="msg_en" rows="3" placeholder="We've added important improvements..."></textarea>
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="msg_ar">ar</label>
+            <textarea id="msg_ar" rows="3" placeholder="أضفنا تحسينات مهمة..."></textarea>
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="msg_es419">es-419</label>
+            <textarea id="msg_es419" rows="3" placeholder="Tu versión ya no es compatible..."></textarea>
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="msg_fr">fr</label>
+            <textarea id="msg_fr" rows="3" placeholder="Votre version n’est plus compatible..."></textarea>
+          </div>
+          <div class="lang-field">
+            <label class="lbl" for="msg_it">it</label>
+            <textarea id="msg_it" rows="3" placeholder="La tua versione non è più compatibile..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-actions mt16">
+      <button id="btnAppConfigReload" class="btn">Reload</button>
+      <button id="btnAppConfigSave" class="btn primary">Save</button>
+      <div id="appConfigMsg" class="msg2" role="status"></div>
+    </div>
+
+    <p class="hint">المسار: <code>app_config / ios_production</code> • يتم تحديث <code>updated_at</code> تلقائيًا عند الحفظ.</p>
+  </div>
+</section>
+
+      <!-- Users -->
+      <section id="view-users" class="view" role="tabpanel" hidden>
+        <div class="card">
+          <h3>Users</h3>
+
+          <div class="form2" style="grid-template-columns: 1fr auto auto;">
+            <input id="userSearch" placeholder="Search (name / email / phone)" />
+            <button id="btnUserSearch" class="btn">Search</button>
+            <button id="btnUserReset" class="btn ghost">Reset</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" id="usersTable" aria-label="Users">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Platform</th>
+                  <th>Lang</th>
+                  <th>Joined</th>
+                  <th>Providers</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:10px;">
+            <button id="btnUsersPrev" class="btn" disabled>Prev</button>
+            <button id="btnUsersNext" class="btn" disabled>Next</button>
+            <span id="usersCount" style="color:#93a4b8;font-size:13px;align-self:center;"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

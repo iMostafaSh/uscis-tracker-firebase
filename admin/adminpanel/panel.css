@@ -1,0 +1,260 @@
+:root{
+  --bg:#0b1222; 
+  --surface:#0f172a; 
+  --surface-2:#111827; 
+  --text:#e5e7eb; 
+  --muted:#93a4b8;
+  --stroke:#1f2937; 
+  --accent:#7c3aed; 
+  --accent-2:#22d3ee;
+}
+
+* { box-sizing:border-box }
+html,body { height:100% }
+
+body {
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  background:linear-gradient(160deg,#0b1222,#0b152a);
+  color:var(--text);
+}
+
+/* التخطيط العام */
+.layout {
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+
+/* الشريط الجانبي */
+.sidebar {
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+  border-right:1px solid var(--stroke);
+  padding:18px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.s-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.s-logo {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#0b1020;
+  font-weight:800;
+}
+.s-title { font-weight:700 }
+
+/* ==== Sidebar Navigation ==== */
+.nav-item {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  background: #1e293b; /* أغمق شوي من الخلفية */
+  color: #cbd5e1;      /* رمادي فاتح مريح */
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* لما تمرر الماوس */
+.nav-item:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* لما يكون الزر active */
+.nav-item.active {
+  background: #3b82f6; /* أزرق مميز */
+  color: #fff;
+  box-shadow: 0 0 10px rgba(59,130,246,0.3);
+}
+
+/* الأزرار */
+.btn {
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  cursor:pointer;
+}
+.btn.ghost { background:transparent }
+.btn.primary {
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border:none;
+  color:#0b1020;
+  font-weight:700;
+}
+
+/* المحتوى */
+.main { padding:18px }
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.user-badge { color:var(--muted); font-size:13px }
+
+/* بطاقات الإحصاءات */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.card {
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.03));
+  border:1px solid var(--stroke);
+  border-radius:14px;
+  padding:14px;
+}
+.stat .big { font-size:28px; margin:.3rem 0 0 }
+
+/* النماذج الداخلية */
+.form2 {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr auto;
+  gap:10px;
+}
+.form2 input,
+#appConfigEditor {
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+}
+#appConfigEditor {
+  width:100%;
+  font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.msg2 { color:#ffd5d5; font-size:13px; grid-column:1 / -1 }
+
+/* جدول المستخدمين */
+.table-wrap { overflow:auto; border:1px solid var(--stroke); border-radius:10px }
+.table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.table th, .table td {
+  padding:10px;
+  border-bottom:1px solid var(--stroke);
+  text-align:left;
+  white-space:nowrap;
+}
+.table thead { background:rgba(255,255,255,.04); position:sticky; top:0 }
+
+/* إظهار/إخفاء المشاهد */
+.view { display:none }
+.view.active { display:block }
+
+/* responsive only */
+@media (max-width: 960px) {
+  .layout { grid-template-columns:1fr }
+  .sidebar {
+    position:sticky;
+    top:0;
+    z-index:2;
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+  }
+  .nav { grid-auto-flow:column; overflow:auto }
+  .grid { grid-template-columns:1fr }
+  .form2 { grid-template-columns:1fr }
+}
+
+/* --- Fix clickability / stacking (global) --- */
+.sidebar { position: relative; z-index: 5; }
+.main    { position: relative; z-index: 1; }
+.nav, .nav-item { pointer-events: auto; }
+
+/* --- AppConfig form cosmetics (global) --- */
+.field { display:flex; flex-direction:column; gap:6px }
+.lbl   { font-size:12px; color:var(--muted) }
+.mt16  { margin-top:16px }
+
+/* grid2 لبلوكَي العنوان والرسالة جنب بعض */
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+
+/* حاويات فرعية أنيقة */
+.block {
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--stroke);
+  border-radius:12px;
+  padding:12px;
+}
+.block h4 { margin:0 0 8px 0 }
+
+.row-head { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.list-rows { display:grid; gap:8px }
+
+/* صف لكل blocked version */
+.row {
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:8px;
+}
+.row input {
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+}
+
+/* شبكة حقول اللغات */
+.langs { display:grid; gap:10px }
+.lang-field input,
+.lang-field textarea {
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+}
+.lang-field textarea { resize:vertical; }
+
+/* تفاصيل صغيرة */
+.hint { color:var(--muted); font-size:12px; margin-top:8px }
+.row-actions { display:flex; align-items:center; gap:10px }
+
+/* تحسين تباعد بسيط */
+.block + .block { margin-top:16px }
+.lang-field + .lang-field { margin-top:8px }
+
+
+/* Notifications UI */
+.aud-row{ display:flex; gap:16px; flex-wrap:wrap }
+.radio{ display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none }
+.hide{ display:none }
+
+.picker{ display:grid; grid-template-columns: 1fr 280px; gap:12px; margin-top:10px }
+.picker-list{ border:1px solid var(--stroke); border-radius:12px; overflow:hidden }
+.picker-side{
+  border:1px solid var(--stroke);
+  border-radius:12px;
+  padding:10px;
+  background:rgba(255,255,255,.03);
+}
+.picker-pg{ display:flex; align-items:center; gap:8px; padding:8px }
+.chosen{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; max-height:300px; overflow:auto }
+.chosen li{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px }
+.chosen li button{ padding:6px 8px }
+
+.hide { display:none }

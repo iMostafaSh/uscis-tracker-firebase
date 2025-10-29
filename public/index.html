@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="Track USCIS cases in real time and prepare for the U.S. Civics Test — all in one fast, secure iOS app."
+    />
+    <meta name="author" content="Case Tracker & Civics Test" />
+
+    <title>Case Tracker & Civics Test — USCIS Cases & Civics</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/assets/favicon.ico" />
+
+    <!-- Bootstrap icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Fonts preconnect -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <!-- Core theme CSS (includes Bootstrap) -->
+    <link href="css/styles.css" rel="stylesheet" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Case Tracker & Civics Test" />
+    <meta
+      property="og:description"
+      content="Real-time USCIS tracking + Civics practice in English, Arabic, and Spanish. Free and ad-free on iPhone."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.statustracker.us/" />
+    <meta property="og:image" content="/assets/img/screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      /* --- visual tweaks / brand --- */
+      .navbar-brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        margin-right: 0.5rem;
+        object-fit: contain;
+      }
+      .badge-inline {
+        gap: 0.5rem;
+      }
+      .badge-soft {
+        background: rgba(41, 55, 240, 0.08);
+        color: #2937f0;
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font-weight: 600;
+      }
+      .section-label {
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-bottom: 0.5rem;
+      }
+      .screens-grid img {
+        border-radius: 1rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      }
+      .icon-feature {
+        font-size: 2rem;
+      }
+      .masthead h1 {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      /* --- store badges row (hero) --- */
+      .store-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      /* both badges share same visual height */
+      .store-badge {
+        display: block;
+        height: 56px;
+        width: auto;
+      }
+
+      /* subtle "coming soon" note under the row */
+      .store-note {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: #6c757d; /* bootstrap-ish muted gray */
+        margin-top: 0.5rem;
+      }
+
+      /* hero screenshot card styling */
+      .masthead .rounded-3 img {
+        border-radius: 1rem !important;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      /* mobile alignment */
+      @media (max-width: 575px) {
+        .store-row {
+          justify-content: center;
+        }
+        .store-note {
+          text-align: center;
+        }
+      }
+    </style>
+
+    <!-- Smart App Banner -->
+    <meta
+      name="apple-itunes-app"
+      content="app-id=6749789017, app-argument=https://www.statustracker.us/"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Case Tracker & Civics Test" />
+    <meta
+      property="og:description"
+      content="Real-time USCIS tracking + Civics practice (EN • AR • ES). Free, ad-free, and fast on iPhone."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.statustracker.us/" />
+    <meta property="og:site_name" content="Case Tracker & Civics Test" />
+
+    <!-- OG image -->
+    <meta
+      property="og:image"
+      content="https://www.statustracker.us/assets/og/og-cover-1200x630.jpg"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://www.statustracker.us/assets/og/og-cover-1200x630.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Case Tracker & Civics Test – iPhone screenshots"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Case Tracker & Civics Test" />
+    <meta
+      name="twitter:description"
+      content="Track USCIS cases & prep for the Civics Test — EN • AR • ES. Free & ad-free on iPhone."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.statustracker.us/assets/og/og-cover-1200x630.jpg"
+    />
+
+    <!-- Favicon / Icons -->
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/ios/apple-touch-icon.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="/assets/ios/apple-touch-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/assets/ios/apple-touch-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="167x167"
+      href="/assets/ios/apple-touch-icon-167x167.png"
+    />
+    <meta name="theme-color" content="#0b0c10" />
+  </head>
+
+  <body id="page-top">
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm"
+      id="mainNav"
+    >
+      <div class="container px-5">
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center"
+          href="/"
+        >
+          <img src="/assets/img/logo.png" alt="Case Tracker logo" />
+          <span>Case Tracker &amp; Civics</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarResponsive"
+          aria-controls="navbarResponsive"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          Menu <i class="bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+            <li class="nav-item">
+              <a class="nav-link me-lg-3 active" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link me-lg-3" href="/privacy-policy"
+                >Privacy Policy</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link me-lg-3" href="/terms">Terms</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link me-lg-3" href="/about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link me-lg-3" href="/contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="masthead">
+      <div class="container px-5">
+        <div class="row gx-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="mb-5 mb-lg-0 text-center text-lg-start">
+              <h1 class="display-4 lh-1 mb-2 fw-bold">
+                Case Tracker &amp; Civics
+              </h1>
+
+              <div class="h5 text-muted fw-semibold mb-3">
+                USCIS Cases &amp; Civics Test
+              </div>
+              <p class="lead fw-normal text-muted mb-4">
+                Track your USCIS case in real time, get instant
+                notifications, and prepare for the U.S. Civics Test —
+                all in one simple, secure iOS app.
+              </p>
+
+              <div
+                class="d-flex flex-wrap align-items-center badge-inline mb-4"
+              >
+                <span class="badge-soft">100% Free • No Ads</span>
+                <span class="badge-soft">iPhone (iOS)</span>
+                <span class="badge-soft">EN • العربية • ES</span>
+              </div>
+
+              <!-- store badges row -->
+              <div class="store-row">
+                <!-- App Store badge -->
+                <a
+                  href="https://apps.apple.com/app/id6749789017"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Download on the App Store"
+                >
+                  <img
+                    class="store-badge"
+                    src="assets/img/app-store-badge.svg"
+                    alt="Download on the App Store"
+                  />
+                </a>
+
+                <!-- Google Play badge (not clickable yet) -->
+                <img
+                  class="store-badge"
+                  src="assets/img/google-play-badge-logo.svg"
+                  alt="Get it on Google Play"
+                />
+              </div>
+
+              <!-- coming soon note -->
+              <div class="store-note">
+                Android version coming soon.
+              </div>
+              <!-- /store-row + note -->
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- Hero screenshot -->
+            <div class="rounded-3 shadow">
+              <img
+                class="img-fluid rounded-3"
+                src="assets/img/screenshot.png"
+                alt="App screenshot: dashboard"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section id="features" class="py-5">
+      <div class="container px-5">
+        <div class="text-center mb-5">
+          <div class="section-label">Features</div>
+          <h2 class="fw-bold">Everything you need to stay in control</h2>
+          <p class="text-muted mb-0">
+            Real-time tracking, instant alerts, smart timeline, and Civics
+            practice in multiple languages.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center text-center">
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-columns-gap icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Unified Tracking</h3>
+            <p class="text-muted mb-0">
+              USCIS in one dashboard with clear statuses and dates.
+            </p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-bell icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Instant Notifications</h3>
+            <p class="text-muted mb-0">
+              Get alerted the moment your case status changes.
+            </p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-journal-check icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Civics Practice &amp; Test</h3>
+            <p class="text-muted mb-0">
+              Interactive practice &amp; exam modes with TTS and progress.
+            </p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-translate icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Multi-Language</h3>
+            <p class="text-muted mb-0">
+              English, Arabic, Spanish, Italian, French, Portuguese (BR).
+            </p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-diagram-3 icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Smart Timeline</h3>
+            <p class="text-muted mb-0">
+              Review every update in an organized, visual timeline.
+            </p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <i
+              class="bi-shield-lock icon-feature text-gradient d-block mb-3"
+            ></i>
+            <h3 class="font-alt">Privacy First</h3>
+            <p class="text-muted mb-0">
+              Your data stays on your device — never shared externally.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Civics spotlight -->
+    <section id="civics" class="py-5">
+      <div class="container px-5">
+        <div class="row align-items-center gx-5">
+          <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="section-label">Civics</div>
+            <h2 class="fw-bold mb-3">Master the U.S. Civics Test</h2>
+            <p class="text-muted">
+              Practice with bilingual prompts, instant feedback, favorites
+              &amp; mistakes review, and smart study reminders. Listen to
+              questions with built-in TTS (EN/AR/ES) and track your progress
+              at a glance.
+            </p>
+            <ul class="text-muted mb-4">
+              <li>Practice / Exam modes</li>
+              <li>Favorites &amp; Mistakes with auto-recovery</li>
+              <li>TTS + subtle haptics</li>
+              <li>Progress counter &amp; clean review UX</li>
+            </ul>
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://apps.apple.com/app/id6749789017"
+              target="_blank"
+              rel="noopener"
+            >
+              Start Practice
+            </a>
+          </div>
+          <div class="col-lg-7">
+            <div class="rounded-3 shadow">
+              <img
+                class="img-fluid rounded-3"
+                src="assets/img/screenshot-civics.png"
+                alt="Civics practice screenshot"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots grid -->
+    <section id="screens" class="py-5">
+      <div class="container px-5">
+        <div class="text-center mb-4">
+          <div class="section-label">Screenshots</div>
+          <h2 class="fw-bold">See it in action</h2>
+        </div>
+        <div class="row g-4 screens-grid">
+          <div class="col-12 col-md-6 col-lg-3">
+            <img
+              class="img-fluid"
+              src="assets/img/screenshot1.png"
+              alt="App dashboard screenshot"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <img
+              class="img-fluid"
+              src="assets/img/screenshot2.png"
+              alt="Case timeline screenshot"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <img
+              class="img-fluid"
+              src="assets/img/screenshot3.png"
+              alt="Civics exam simulation screenshot"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <img
+              class="img-fluid"
+              src="assets/img/screenshot4.png"
+              alt="Favorites and mistakes review screenshot"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-5">
+      <div class="container px-5 text-center">
+        <h3 class="fw-bold mb-3">Ready to get started?</h3>
+        <p class="text-muted mb-4">
+          Track your cases and prepare for Civics — in one app.
+        </p>
+        <a
+          href="https://apps.apple.com/app/id6749789017"
+          class="d-inline-block"
+          target="_blank"
+          rel="noopener"
+          aria-label="Download on the App Store"
+        >
+          <img
+            class="store-badge"
+            src="assets/img/app-store-badge.svg"
+            alt="Download on the App Store"
+          />
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-5">
+      <div class="container px-5">
+        <div class="text-white-50 small">
+          <div class="mb-2">
+            &copy; Case Tracker & Civics Test 2025. All Rights Reserved.
+          </div>
+          <a href="/privacy-policy">Privacy</a>
+          <span class="mx-1">&middot;</span>
+          <a href="/terms">Terms</a>
+          <span class="mx-1">&middot;</span>
+          <a href="/about">About</a>
+          <span class="mx-1">&middot;</span>
+          <a href="/contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap core JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS -->
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
